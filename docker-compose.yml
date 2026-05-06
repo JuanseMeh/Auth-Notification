@@ -1,0 +1,16 @@
+services:
+  auth-notifications:
+    build: .
+    ports:
+      - "${PORT:-3001}:${PORT:-3001}"
+    environment:
+      # Values must be available in the shell/docker compose runtime.
+      # Compose will substitute ${VAR} from your environment (or a .env file
+      # used by docker compose), then inject the result into the container.
+      RESEND_API_KEY: ${RESEND_API_KEY}
+      RESET_BASE_URL: ${RESET_BASE_URL}
+      SERVICE_PUBLIC_URL: ${SERVICE_PUBLIC_URL}
+      PORT: ${PORT:-3001}
+      FROM_ADDRESS: ${FROM_ADDRESS:-Agora <noreply@yourdomain.com>}
+    restart: unless-stopped
+
