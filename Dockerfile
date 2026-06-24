@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM oven/bun:1.1.9
+FROM --platform=$TARGETPLATFORM oven/bun:1.1.9
 WORKDIR /app
 
 # Install dependencies
